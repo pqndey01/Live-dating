@@ -4,7 +4,7 @@ Files:
 - index.html              Main page
 - style.css               Responsive styling
 - script.js               All Options menu interaction
-- assets/live-dating-poster.png  Exact generated poster used as the page background
+- assets/.gitkeep          Exact generated poster used as the page background
 - Live-Dating.apk         Your uploaded Android app
 
 HOW TO TEST:

@@ -21,7 +21,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: url("assets/live-dating-poster.png");
+  background-image: url("assets/.gitkeep");
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
