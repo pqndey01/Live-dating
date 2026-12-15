@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#190817">
+  <meta name="description" content="Live Dating — Meet, chat and enjoy.">
+  <title>Live Dating — Meet • Chat • Enjoy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="poster" aria-label="Live Dating app">
+      <!-- The generated poster is the full website background. -->
+      <div class="poster-background" role="img" aria-label="Live Dating promotional artwork"></div>
+
+      <!-- Transparent hit area sits over the Download App button in the poster. -->
+      <a class="download-hit" href="Live-Dating.apk" download="Live-Dating.apk"
+         aria-label="Download Live Dating app" title="Download App"></a>
+
+      <!-- The poster already contains the All Options design; this makes it interactive. -->
+      <button class="options-hit" id="optionsButton" type="button"
+              aria-label="Open all options" aria-expanded="false"></button>
+      <nav class="options-menu" id="optionsMenu" aria-label="All options" hidden>
+        <a href="#top" data-menu-close>Home</a>
+        <a href="#about" data-menu-close>About Live Dating</a>
+        <a href="Live-Dating.apk" download="Live-Dating.apk">Download App</a>
+      </nav>
+      <span id="top" class="top-anchor" aria-hidden="true"></span>
+    </section>
+    <section class="below-poster" id="about">
+      <p>Live Dating <span>•</span> Meet <span>•</span> Chat <span>•</span> Enjoy</p>
+      <a href="Live-Dating.apk" download="Live-Dating.apk" class="fallback-download">Download App</a>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
