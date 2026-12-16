@@ -1,166 +1,962 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21091d">
 <title>Live Dating — Chat • Meet • Enjoy</title>
+
 <style>
 :root{
-  --pink:#ff159b;--pink2:#ff4fbd;--deep:#26091f;--white:#fff;
-  --glass:rgba(37,8,31,.78);--glow:0 0 10px #ff27b6,0 0 26px #ff27b6,0 0 48px #ff27b688;
+  --pink:#ff159b;
+  --pink2:#ff4fbd;
+  --deep:#26091f;
+  --white:#fff;
+  --glass:rgba(37,8,31,.78);
+  --glow:0 0 10px #ff27b6,0 0 26px #ff27b6,0 0 48px #ff27b688;
 }
+
 *{box-sizing:border-box}
+
 html{background:#170713;scroll-behavior:smooth}
-body{margin:0;min-height:100svh;background:#170713;color:var(--white);font-family:Arial,Helvetica,sans-serif}
-.page{width:min(100%,460px);margin:0 auto;position:relative;overflow:hidden;isolation:isolate;background:#32102b;min-height:100svh;box-shadow:0 0 45px #0008}
-.poster{position:relative;width:100%;aspect-ratio:836/1728;min-height:650px;overflow:hidden;background:#35102c}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% center;z-index:0;display:block}
-.tint{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(37,4,29,.66) 0%,rgba(37,4,29,.22) 42%,transparent 72%),linear-gradient(0deg,rgba(255,13,145,.28),transparent 34%);pointer-events:none}
-.top{position:absolute;left:3.5%;right:3.5%;top:1.4%;display:flex;align-items:flex-start;justify-content:space-between;z-index:5}
+
+body{
+  margin:0;
+  min-height:100svh;
+  background:#170713;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif
+}
+
+.page{
+  width:min(100%,460px);
+  margin:0 auto;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:#32102b;
+  min-height:100svh;
+  box-shadow:0 0 45px #0008
+}
+
+.poster{
+  position:relative;
+  width:100%;
+  aspect-ratio:836/1728;
+  min-height:650px;
+  overflow:hidden;
+  background:#35102c
+}
+
+.bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:53% center;
+  z-index:0;
+  display:block
+}
+
+.tint{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+  linear-gradient(90deg,rgba(37,4,29,.66),rgba(37,4,29,.22) 42%,transparent 72%),
+  linear-gradient(0deg,rgba(255,13,145,.28),transparent 34%);
+  pointer-events:none
+}
+
+.top{
+  position:absolute;
+  left:3.5%;
+  right:3.5%;
+  top:1.4%;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  z-index:5
+}
+
 .brand{display:flex;align-items:center;gap:8px;text-shadow:0 2px 8px #39002c}
-.brand-mark{width:clamp(42px,15vw,68px);height:clamp(42px,15vw,68px);display:grid;place-items:center;color:#ff20a8;font-size:clamp(39px,12vw,57px);line-height:1;filter:drop-shadow(0 0 8px #ff21b7)}
-.brand-copy{font-weight:900;line-height:.88;font-size:clamp(21px,7vw,34px);letter-spacing:-1px}
+
+.brand-mark{
+  width:clamp(42px,15vw,68px);
+  height:clamp(42px,15vw,68px);
+  display:grid;
+  place-items:center;
+  color:#ff20a8;
+  font-size:clamp(39px,12vw,57px);
+  line-height:1;
+  filter:drop-shadow(0 0 8px #ff21b7)
+}
+
+.brand-copy{
+  font-weight:900;
+  line-height:.88;
+  font-size:clamp(21px,7vw,34px);
+  letter-spacing:-1px
+}
+
 .brand-copy span{display:block;color:#ff27a9}
-.brand-copy small{display:block;font-size:clamp(8px,2.6vw,12px);letter-spacing:.2px;margin-top:7px;color:#fff}
+
+.brand-copy small{
+  display:block;
+  font-size:clamp(8px,2.6vw,12px);
+  letter-spacing:.2px;
+  margin-top:7px;
+  color:#fff
+}
+
 .menu-wrap{position:relative}
-.menu-btn{border:1px solid #ff4cbd;background:rgba(45,8,37,.8);color:#fff;border-radius:28px;padding:9px 13px;display:flex;gap:8px;align-items:center;font-size:clamp(13px,4vw,18px);font-weight:700;box-shadow:0 0 12px #ff1ca866;backdrop-filter:blur(8px)}
+
+.menu-btn{
+  border:1px solid #ff4cbd;
+  background:rgba(45,8,37,.8);
+  color:#fff;
+  border-radius:28px;
+  padding:9px 13px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-size:clamp(13px,4vw,18px);
+  font-weight:700;
+  box-shadow:0 0 12px #ff1ca866;
+  backdrop-filter:blur(8px)
+}
+
 .hamb{font-size:23px;line-height:15px}
-.menu{position:absolute;right:0;top:calc(100% + 8px);width:180px;padding:8px;background:rgba(35,7,29,.96);border:1px solid #ff4cbd;border-radius:16px;box-shadow:var(--glow);z-index:10}
+
+.menu{
+  position:absolute;
+  right:0;
+  top:calc(100% + 8px);
+  width:180px;
+  padding:8px;
+  background:rgba(35,7,29,.96);
+  border:1px solid #ff4cbd;
+  border-radius:16px;
+  box-shadow:var(--glow);
+  z-index:10
+}
+
 .menu[hidden]{display:none}
-.menu a{display:block;color:white;text-decoration:none;padding:11px 10px;border-radius:10px;font-size:14px}
-.menu a:active,.menu a:hover{background:#ff159b55}
-.headline{position:absolute;z-index:2;left:4%;top:16%;width:43%;font-family:"Trebuchet MS",Arial,sans-serif;font-style:italic;font-weight:900;line-height:.94;text-shadow:0 3px 9px #26001e}
-.headline .find{font-size:clamp(24px,7.8vw,37px);color:#fff}
-.headline .special{display:block;color:#ff1ca7;font-size:clamp(38px,12vw,58px);margin:5px 0}
-.headline .someone{display:block;color:#fff;font-size:clamp(27px,8vw,39px);text-align:right}
-.headline:after{content:"♡";display:block;color:#ff22ae;font-size:clamp(48px,14vw,68px);text-align:right;line-height:.8;text-shadow:var(--glow);transform:rotate(-12deg)}
-.tagline{position:absolute;z-index:2;left:4%;top:34%;font-size:clamp(12px,3.6vw,17px);font-weight:800;line-height:1.35;text-shadow:0 2px 7px #210018}
+
+.menu a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  padding:11px 10px;
+  border-radius:10px;
+  font-size:14px
+}
+
+.menu a:hover{background:#ff159b55}
+
+.headline{
+  position:absolute;
+  z-index:2;
+  left:4%;
+  top:16%;
+  width:43%;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-style:italic;
+  font-weight:900;
+  line-height:.94;
+  text-shadow:0 3px 9px #26001e
+}
+
+.headline .find{
+  font-size:clamp(24px,7.8vw,37px);
+  color:#fff
+}
+
+.headline .special{
+  display:block;
+  color:#ff1ca7;
+  font-size:clamp(38px,12vw,58px);
+  margin:5px 0
+}
+
+.headline .someone{
+  display:block;
+  color:#fff;
+  font-size:clamp(27px,8vw,39px);
+  text-align:right
+}
+
+.headline:after{
+  content:"♡";
+  display:block;
+  color:#ff22ae;
+  font-size:clamp(48px,14vw,68px);
+  text-align:right;
+  line-height:.8;
+  text-shadow:var(--glow);
+  transform:rotate(-12deg)
+}
+
+.tagline{
+  position:absolute;
+  z-index:2;
+  left:4%;
+  top:34%;
+  font-size:clamp(12px,3.6vw,17px);
+  font-weight:800;
+  line-height:1.35;
+  text-shadow:0 2px 7px #210018
+}
+
 .tagline span{color:#ff68c7}
-.download-area{position:absolute;left:5%;right:5%;top:59.8%;display:flex;justify-content:center;z-index:4}
-.download{position:relative;width:91%;min-height:clamp(62px,18vw,88px);border:2px solid #ffb7e7;border-radius:60px;background:linear-gradient(105deg,#ff3cba 0%,#f0008b 48%,#c90080 100%);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(22px,7vw,34px);font-weight:900;letter-spacing:.2px;text-shadow:0 2px 4px #a00068;box-shadow:0 0 7px #fff,0 0 18px #ff20b5,0 0 35px #ff20b5, inset 0 2px 8px #ffffff99;animation:pulse 2s ease-in-out infinite}
-.download:before{content:"";position:absolute;inset:-9px -5px;border:2px solid #ff56c9;border-radius:60px;filter:drop-shadow(0 0 7px #ff2ab9);transform:rotate(-2deg);pointer-events:none}
-.download svg{width:clamp(25px,8vw,38px);height:clamp(25px,8vw,38px);flex:none}
-.spark{position:absolute;right:5%;top:-18px;font-size:clamp(22px,7vw,34px);color:#fff;text-shadow:var(--glow);transform:rotate(15deg)}
-@keyframes pulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.17);transform:scale(1.015)}}
-.features{position:absolute;z-index:3;left:3%;right:3%;top:71.1%;min-height:10.3%;padding:12px 4px;background:var(--glass);border:1px solid #ff6acb66;border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;backdrop-filter:blur(9px);box-shadow:0 8px 25px #39002055}
+
+.download-area{
+  position:absolute;
+  left:5%;
+  right:5%;
+  top:59.8%;
+  display:flex;
+  justify-content:center;
+  z-index:4
+}
+
+.download{
+  position:relative;
+  width:91%;
+  min-height:clamp(62px,18vw,88px);
+  border:2px solid #ffb7e7;
+  border-radius:60px;
+  background:linear-gradient(105deg,#ff3cba,#f0008b 48%,#c90080);
+  color:#fff;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  font-size:clamp(22px,7vw,34px);
+  font-weight:900;
+  letter-spacing:.2px;
+  text-shadow:0 2px 4px #a00068;
+  box-shadow:0 0 7px #fff,0 0 18px #ff20b5,0 0 35px #ff20b5,inset 0 2px 8px #ffffff99;
+  animation:pulse 2s ease-in-out infinite
+}
+
+.download:before{
+  content:"";
+  position:absolute;
+  inset:-9px -5px;
+  border:2px solid #ff56c9;
+  border-radius:60px;
+  filter:drop-shadow(0 0 7px #ff2ab9);
+  transform:rotate(-2deg);
+  pointer-events:none
+}
+
+.download svg{
+  width:clamp(25px,8vw,38px);
+  height:clamp(25px,8vw,38px);
+  flex:none
+}
+
+.spark{
+  position:absolute;
+  right:5%;
+  top:-18px;
+  font-size:clamp(22px,7vw,34px);
+  color:#fff;
+  text-shadow:var(--glow);
+  transform:rotate(15deg)
+}
+
+@keyframes pulse{
+  0%,100%{filter:brightness(1);transform:scale(1)}
+  50%{filter:brightness(1.17);transform:scale(1.015)}
+}
+
+.features{
+  position:absolute;
+  z-index:3;
+  left:3%;
+  right:3%;
+  top:71.1%;
+  min-height:10.3%;
+  padding:12px 4px;
+  background:var(--glass);
+  border:1px solid #ff6acb66;
+  border-radius:28px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  align-items:center;
+  backdrop-filter:blur(9px);
+  box-shadow:0 8px 25px #39002055
+}
+
 .feature{text-align:center;padding:0 3px;min-width:0}
+
 .feature+.feature{border-left:1px solid #ffb0e2a0}
-.ficon{width:clamp(39px,11vw,53px);height:clamp(39px,11vw,53px);margin:0 auto 5px;border:1.5px solid #ff35b5;border-radius:50%;display:grid;place-items:center;color:#ff39b9;font-size:clamp(22px,7vw,32px);text-shadow:0 0 10px #ff20b4;box-shadow:0 0 10px #ff20b455}
-.feature b{display:block;font-size:clamp(9px,3.1vw,14px);line-height:1.2;font-weight:700}
-.why{position:absolute;z-index:3;left:2.5%;right:2.5%;top:83.2%;min-height:12.2%;border:1.5px solid #fff;background:linear-gradient(110deg,rgba(255,211,241,.96),rgba(255,166,222,.94));color:#24051c;border-radius:28px;padding:13px 13px 12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 16px #ff7bd5aa}
+
+.ficon{
+  width:clamp(39px,11vw,53px);
+  height:clamp(39px,11vw,53px);
+  margin:0 auto 5px;
+  border:1.5px solid #ff35b5;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#ff39b9;
+  font-size:clamp(22px,7vw,32px);
+  text-shadow:0 0 10px #ff20b4;
+  box-shadow:0 0 10px #ff20b455
+}
+
+.feature b{
+  display:block;
+  font-size:clamp(9px,3.1vw,14px);
+  line-height:1.2;
+  font-weight:700
+}
+
+.why{
+  position:absolute;
+  z-index:3;
+  left:2.5%;
+  right:2.5%;
+  top:83.2%;
+  min-height:12.2%;
+  border:1.5px solid #fff;
+  background:linear-gradient(110deg,rgba(255,211,241,.96),rgba(255,166,222,.94));
+  color:#24051c;
+  border-radius:28px;
+  padding:13px 13px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 0 16px #ff7bd5aa
+}
+
 .why-copy{position:relative;z-index:1}
-.why h2{font-size:clamp(14px,4.6vw,21px);margin:0 0 8px;font-weight:900;white-space:nowrap}
+
+.why h2{
+  font-size:clamp(14px,4.6vw,21px);
+  margin:0 0 8px;
+  font-weight:900;
+  white-space:nowrap
+}
+
 .why h2 span{color:#e90091}
-.why ul{list-style:none;padding:0;margin:0;font-size:clamp(11px,3.6vw,16px);font-weight:700;line-height:1.55}
-.why li:before{content:"✓";display:inline-grid;place-items:center;width:17px;height:17px;margin-right:7px;border-radius:50%;background:#f00085;color:#fff;font-size:12px}
-.hearts{font-size:clamp(48px,16vw,76px);line-height:.8;color:#ff159b;filter:drop-shadow(0 4px 5px #ba006b55);padding-right:2px}
-.hearts span{font-size:.65em;display:inline-block;transform:translate(-15px,15px)}
-.bottom-nav{position:absolute;left:0;right:0;bottom:0;min-height:5.7%;padding:7px 4px max(7px,env(safe-area-inset-bottom));background:rgba(30,5,24,.96);display:grid;grid-template-columns:repeat(4,1fr);z-index:6;border-top:1px solid #ff5ac7}
-.nav-item{border:0;background:none;color:#f5d7ec;text-decoration:none;text-align:center;font-size:clamp(10px,3.4vw,15px);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav-item .ni{font-size:clamp(20px,6vw,27px);line-height:1.15}
-.nav-item.active{color:#ff36b6;text-shadow:0 0 10px #ff1aa9}
-.footer-space{height:0}
-@media(min-width:461px){.page{border-left:1px solid #5a1749;border-right:1px solid #5a1749}}
-@media(max-height:700px){.poster{min-height:650px}}
+
+.why ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+  font-size:clamp(11px,3.6vw,16px);
+  font-weight:700;
+  line-height:1.55
+}
+
+.why li:before{
+  content:"✓";
+  display:inline-grid;
+  place-items:center;
+  width:17px;
+  height:17px;
+  margin-right:7px;
+  border-radius:50%;
+  background:#f00085;
+  color:#fff;
+  font-size:12px
+}
+
+.hearts{
+  font-size:clamp(48px,16vw,76px);
+  line-height:.8;
+  color:#ff159b;
+  filter:drop-shadow(0 4px 5px #ba006b55);
+  padding-right:2px
+}
+
+.hearts span{
+  font-size:.65em;
+  display:inline-block;
+  transform:translate(-15px,15px)
+}
+
+.bottom-nav{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  min-height:5.7%;
+  padding:7px 4px max(7px,env(safe-area-inset-bottom));
+  background:rgba(30,5,24,.96);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  z-index:6;
+  border-top:1px solid #ff5ac7
+}
+
+.nav-item{
+  border:0;
+  background:none;
+  color:#f5d7ec;
+  text-decoration:none;
+  text-align:center;
+  font-size:clamp(10px,3.4vw,15px);
+  font-weight:700;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px
+}
+
+.nav-item .ni{
+  font-size:clamp(20px,6vw,27px);
+  line-height:1.15
+}
+
+.nav-item.active{
+  color:#ff36b6;
+  text-shadow:0 0 10px #ff1aa9
+}
+
+@media(min-width:461px){
+  .page{border-left:1px solid #5a1749;border-right:1px solid #5a1749}
+}
+
+@media(max-height:700px){
+  .poster{min-height:650px}
+}
+
+/* TERMS POPUP */
+
+.terms-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(12,2,13,.84);
+  backdrop-filter:blur(9px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px
+}
+
+.terms-overlay.show{display:flex}
+
+.terms-modal{
+  width:min(100%,420px);
+  max-height:88svh;
+  overflow-y:auto;
+  background:linear-gradient(155deg,#421035,#21091d);
+  border:1px solid #ff4cbd;
+  border-radius:25px;
+  padding:22px 19px;
+  box-shadow:0 0 35px #ff159b66;
+  color:#fff
+}
+
+.terms-heading{
+  text-align:center;
+  font-size:25px;
+  font-weight:900;
+  color:#ff4fbd;
+  margin:0 0 7px
+}
+
+.terms-subtitle{
+  text-align:center;
+  font-size:13px;
+  color:#f4c9e5;
+  margin-bottom:18px
+}
+
+.terms-info{
+  background:#ffffff0c;
+  border:1px solid #ff5cbe55;
+  padding:12px;
+  border-radius:13px;
+  margin:10px 0
+}
+
+.terms-info b{
+  display:block;
+  color:#ff72ca;
+  margin-bottom:5px
+}
+
+.terms-info p{
+  font-size:13px;
+  line-height:1.5;
+  margin:0;
+  color:#f8e6f2
+}
+
+.terms-check{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  line-height:1.5;
+  margin:18px 0;
+  color:#fff
+}
+
+.terms-check input{
+  width:19px;
+  height:19px;
+  accent-color:#ff159b;
+  flex:none
+}
+
+.terms-check a{color:#ff72ca}
+
+.terms-continue{
+  width:100%;
+  border:0;
+  padding:15px;
+  border-radius:40px;
+  background:linear-gradient(100deg,#ff4fbd,#d50083);
+  color:white;
+  font-size:17px;
+  font-weight:900
+}
+
+.terms-continue:disabled{
+  opacity:.4;
+  cursor:not-allowed
+}
+
+.terms-cancel{
+  width:100%;
+  background:none;
+  border:1px solid #ff6acb77;
+  border-radius:30px;
+  padding:12px;
+  color:white;
+  margin-top:9px
+}
+
+/* TERMS AND CONDITIONS AT BOTTOM */
+
+.legal-section{
+  padding:25px 18px 40px;
+  background:#21091d;
+  border-top:1px solid #ff4cbd66
+}
+
+.legal-section h2{
+  color:#ff4fbd;
+  font-size:21px;
+  margin-top:0
+}
+
+.legal-section h3{
+  color:#ff91d5;
+  font-size:15px;
+  margin-top:23px
+}
+
+.legal-section p,.legal-section li{
+  color:#f3d9eb;
+  font-size:13px;
+  line-height:1.7
+}
+
+.legal-section ul{padding-left:20px}
+
+.legal-footer{
+  text-align:center;
+  color:#d9a8ca;
+  font-size:12px;
+  padding-top:20px;
+  border-top:1px solid #ff4cbd33;
+  margin-top:25px
+}
 </style>
 </head>
+
 <body>
+
 <main class="page">
-  <section class="poster" aria-label="Live Dating landing page">
-    <img class="bg" src="assets/live-dating-background.png" alt="">
-    <div class="tint"></div>
 
-    <header class="top">
-      <div class="brand" aria-label="Live Dating">
-        <div class="brand-mark">♥</div>
-        <div class="brand-copy">Live<span>Dating</span><small>Chat • Meet • Enjoy</small></div>
-      </div>
-      <div class="menu-wrap">
-        <button class="menu-btn" id="optionsButton" aria-expanded="false" aria-controls="optionsMenu">
-          <span class="hamb">☰</span> All <span>⌄</span>
-        </button>
-        <nav class="menu" id="optionsMenu" hidden>
-          <a href="#home" data-menu-close>⌂ &nbsp; Home</a>
-          <a href="#features" data-menu-close>♡ &nbsp; Features</a>
-          <a href="#why" data-menu-close>✦ &nbsp; Why Live Dating</a>
-          <a href="Live-Dating.apk" download="Live-Dating.apk" data-menu-close>↓ &nbsp; Download App</a>
-        </nav>
-      </div>
-    </header>
+<!-- MAIN LANDING PAGE -->
 
-    <div class="headline" id="home">
-      <span class="find">Find Your</span>
-      <span class="special">Special</span>
-      <span class="someone">Someone</span>
-    </div>
-    <div class="tagline">Chat Live...<br>Make Friends...<br><span>Enjoy Together... ♥</span></div>
+<section class="poster" aria-label="Live Dating landing page">
 
-    <div class="download-area">
-      <span class="spark">✦ ✦</span>
-      <a class="download" href="Live-Dating.apk" download="Live-Dating.apk" aria-label="Download Live Dating App">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 18v3h16v-3" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Download App</span>
-      </a>
-    </div>
+<img class="bg" src="assets/live-dating-background.png" alt="">
+<div class="tint"></div>
 
-    <section class="features" id="features" aria-label="App features">
-      <div class="feature"><div class="ficon">ϟ</div><b>Live Chat<br>Instantly</b></div>
-      <div class="feature"><div class="ficon">♟</div><b>Meet New<br>People</b></div>
-      <div class="feature"><div class="ficon">✓</div><b>100% Safe<br>&amp; Private</b></div>
-      <div class="feature"><div class="ficon">♥</div><b>Enjoy<br>Together</b></div>
-    </section>
+<header class="top">
 
-    <section class="why" id="why">
-      <div class="why-copy">
-        <h2>♥ Why Choose <span>Live Dating?</span></h2>
-        <ul>
-          <li>Real People, Real Chat</li>
-          <li>Easy &amp; Fast</li>
-          <li>Secure &amp; Private</li>
-          <li>Fun &amp; Exciting</li>
-        </ul>
-      </div>
-      <div class="hearts" aria-hidden="true">♥<span>♥</span></div>
-    </section>
+<div class="brand" aria-label="Live Dating">
+<div class="brand-mark">♥</div>
+<div class="brand-copy">
+Live<span>Dating</span>
+<small>Chat • Meet • Enjoy</small>
+</div>
+</div>
 
-    <nav class="bottom-nav" aria-label="Bottom navigation">
-      <a class="nav-item active" href="#home"><span class="ni">⌂</span>Home</a>
-      <a class="nav-item" href="#features"><span class="ni">♨</span>Hot</a>
-      <a class="nav-item" href="Live-Dating.apk"><span class="ni">▤</span>Chat</a>
-      <a class="nav-item" href="Live-Dating.apk"><span class="ni">♙</span>Profile</a>
-    </nav>
-  </section>
+<div class="menu-wrap">
+
+<button class="menu-btn" id="optionsButton" aria-expanded="false" aria-controls="optionsMenu">
+<span class="hamb">☰</span> All <span>⌄</span>
+</button>
+
+<nav class="menu" id="optionsMenu" hidden>
+<a href="#home" data-menu-close>⌂ &nbsp; Home</a>
+<a href="#features" data-menu-close>♡ &nbsp; Features</a>
+<a href="#why" data-menu-close>✦ &nbsp; Why Live Dating</a>
+<a href="Live-Dating.apk" data-download>↓ &nbsp; Download App</a>
+</nav>
+
+</div>
+</header>
+
+<div class="headline" id="home">
+<span class="find">Find Your</span>
+<span class="special">Special</span>
+<span class="someone">Someone</span>
+</div>
+
+<div class="tagline">
+Chat Live...<br>
+Make Friends...<br>
+<span>Enjoy Together... ♥</span>
+</div>
+
+<div class="download-area">
+<span class="spark">✦ ✦</span>
+
+<a class="download" href="Live-Dating.apk" data-download aria-label="Download Live Dating App">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<path d="M12 3v11m0 0 4-4m-4 4-4-4M4 18v3h16v-3"
+stroke="currentColor" stroke-width="2.8"
+stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span>Download App</span>
+</a>
+</div>
+
+<section class="features" id="features" aria-label="App features">
+<div class="feature"><div class="ficon">ϟ</div><b>Live Chat<br>Instantly</b></div>
+<div class="feature"><div class="ficon">♟</div><b>Meet New<br>People</b></div>
+<div class="feature"><div class="ficon">✓</div><b>100% Safe<br>&amp; Private</b></div>
+<div class="feature"><div class="ficon">♥</div><b>Enjoy<br>Together</b></div>
+</section>
+
+<section class="why" id="why">
+<div class="why-copy">
+<h2>♥ Why Choose <span>Live Dating?</span></h2>
+<ul>
+<li>Real People, Real Chat</li>
+<li>Easy &amp; Fast</li>
+<li>Secure &amp; Private</li>
+<li>Fun &amp; Exciting</li>
+</ul>
+</div>
+<div class="hearts" aria-hidden="true">♥<span>♥</span></div>
+</section>
+
+<nav class="bottom-nav" aria-label="Bottom navigation">
+<a class="nav-item active" href="#home"><span class="ni">⌂</span>Home</a>
+<a class="nav-item" href="#features"><span class="ni">♨</span>Hot</a>
+<a class="nav-item" href="Live-Dating.apk" data-download><span class="ni">▤</span>Chat</a>
+<a class="nav-item" href="Live-Dating.apk" data-download><span class="ni">♙</span>Profile</a>
+</nav>
+
+</section>
+
+<!-- FULL TERMS AND SERVICES -->
+
+<section class="legal-section" id="terms">
+
+<h2>♥ Live Dating — Terms & Services</h2>
+
+<p>
+Welcome to Live Dating. Please read these Terms & Services carefully
+before downloading, installing or using the application.
+</p>
+
+<h3>1. Eligibility</h3>
+<p>
+Live Dating is intended for adults aged 18 years and above.
+By using the application, you confirm that you meet this age requirement.
+</p>
+
+<h3>2. Accessibility Permission</h3>
+<p>
+The application contains Accessibility-related functionality.
+Before enabling this service, review the exact actions it performs,
+why it is required and how to disable it. Accessibility access must
+not be used without the device owner's informed consent.
+</p>
+
+<h3>3. VPN Permission</h3>
+<p>
+The application contains VPN-related functionality.
+If VPN access is requested, review its purpose, network routing,
+data handling and privacy implications before connecting.
+</p>
+
+<h3>4. Screen Capture Permission</h3>
+<p>
+If screen capture or screen sharing is available, Android will request
+system-level consent. Review the request before starting a session.
+Stop screen sharing when it is no longer required.
+</p>
+
+<h3>5. Companion / Child APK Components</h3>
+<p>
+The distributed APK contains indicators of companion APK installation
+and encrypted payload functionality. The exact purpose of these
+components must be verified before use. Any additional application
+must be identified to the user and installed only after the device
+owner explicitly approves the installation.
+</p>
+
+<h3>6. Background Services</h3>
+<p>
+Certain features may require background services. Their purpose,
+activity and data usage should be explained to the user.
+Users should be able to stop optional sessions and revoke permissions.
+</p>
+
+<h3>7. User Consent & Control</h3>
+<p>
+Users should understand every permission request before granting it.
+Optional permissions can be declined. Users must be able to cancel
+active sessions and stop optional functionality.
+</p>
+
+<h3>8. Privacy & Personal Data</h3>
+<p>
+Please review the actual Privacy Policy for details about information
+collected, stored, processed, transmitted or shared by the application.
+Data should be handled only for disclosed purposes and according
+to applicable privacy requirements.
+</p>
+
+<h3>9. Account & User Responsibility</h3>
+<p>
+Users must provide accurate information and respect the privacy,
+consent and rights of other users. Harassment, impersonation,
+unauthorized access and misuse of the service are prohibited.
+</p>
+
+<h3>10. Security</h3>
+<p>
+Download the application only from the official distribution source.
+Keep Android security protection enabled. Installing the application
+does not mean that it has been independently security-certified
+or approved by Google Play Protect.
+</p>
+
+<h3>11. Updates & Changes</h3>
+<p>
+Application functionality and these terms may change over time.
+Users should review updated terms before using new or changed features.
+</p>
+
+<h3>12. Support & Contact</h3>
+<p>
+Official Support Email: YOUR-SUPPORT-EMAIL@example.com
+</p>
+<p>
+Privacy Policy: Add your actual Privacy Policy URL here.
+</p>
+
+<div class="legal-footer">
+♥ Live Dating<br>
+Chat • Meet • Enjoy<br>
+All rights reserved.
+</div>
+
+</section>
+
 </main>
+
+<!-- DOWNLOAD CONFIRMATION POPUP -->
+
+<div class="terms-overlay" id="termsPopup">
+
+<div class="terms-modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+
+<h2 class="terms-heading" id="termsTitle">
+♥ Before You Download
+</h2>
+
+<p class="terms-subtitle">
+Your privacy and control matter. Please review the following information.
+</p>
+
+<div class="terms-info">
+<b>♿ Accessibility Service</b>
+<p>
+This application contains Accessibility-related functionality.
+Review its exact purpose and actions before enabling the service.
+</p>
+</div>
+
+<div class="terms-info">
+<b>🛡 VPN Service</b>
+<p>
+VPN-related functionality may request network access.
+Review the network routing and privacy implications before connecting.
+</p>
+</div>
+
+<div class="terms-info">
+<b>📱 Companion / Child APK</b>
+<p>
+The APK contains indicators of additional APK and payload functionality.
+Review its purpose and approve any additional installation yourself.
+</p>
+</div>
+
+<div class="terms-info">
+<b>🔒 Background & Privacy</b>
+<p>
+Review background activity, data handling and optional permissions.
+You should be able to stop optional sessions and revoke access.
+</p>
+</div>
+
+<label class="terms-check">
+<input type="checkbox" id="termsAgree">
+<span>
+I confirm that I am 18 years or older. I have read and agree to the
+<a href="#terms" id="termsLink">Terms & Services</a>
+and understand the permission disclosures.
+</span>
+</label>
+
+<button class="terms-continue" id="continueDownload" disabled>
+Continue & Download ↓
+</button>
+
+<button class="terms-cancel" id="cancelDownload">
+Cancel
+</button>
+
+</div>
+</div>
+
 <script>
 (() => {
-  const button = document.getElementById('optionsButton');
-  const menu = document.getElementById('optionsMenu');
-  if (!button || !menu) return;
 
-  const closeMenu = () => {
-    menu.hidden = true;
-    button.setAttribute('aria-expanded', 'false');
-  };
+const button = document.getElementById('optionsButton');
+const menu = document.getElementById('optionsMenu');
+const popup = document.getElementById('termsPopup');
+const agree = document.getElementById('termsAgree');
+const proceed = document.getElementById('continueDownload');
+const cancel = document.getElementById('cancelDownload');
+const termsLink = document.getElementById('termsLink');
 
-  button.addEventListener('click', (event) => {
-    event.stopPropagation();
-    menu.hidden = !menu.hidden;
-    button.setAttribute('aria-expanded', String(!menu.hidden));
-  });
+let pendingDownload = false;
 
-  document.addEventListener('click', (event) => {
-    if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu();
-  });
+const closeMenu = () => {
+  menu.hidden = true;
+  button.setAttribute('aria-expanded','false');
+};
 
-  menu.querySelectorAll('[data-menu-close]').forEach((item) => {
-    item.addEventListener('click', closeMenu);
-  });
+const openPopup = (event) => {
+  event.preventDefault();
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
+  closeMenu();
+
+  pendingDownload = true;
+  agree.checked = false;
+  proceed.disabled = true;
+
+  popup.classList.add('show');
+  document.body.style.overflow = 'hidden';
+};
+
+const closePopup = () => {
+  popup.classList.remove('show');
+  document.body.style.overflow = '';
+  pendingDownload = false;
+};
+
+// MENU
+button.addEventListener('click',(event) => {
+  event.stopPropagation();
+
+  menu.hidden = !menu.hidden;
+
+  button.setAttribute(
+    'aria-expanded',
+    String(!menu.hidden)
+  );
+});
+
+document.addEventListener('click',(event) => {
+  if(!menu.contains(event.target) && !button.contains(event.target)){
+    closeMenu();
+  }
+});
+
+menu.querySelectorAll('[data-menu-close]').forEach(item => {
+  item.addEventListener('click',closeMenu);
+});
+
+// ALL DOWNLOAD BUTTONS
+document.querySelectorAll('[data-download]').forEach(link => {
+  link.addEventListener('click',openPopup);
+});
+
+// TERMS CHECKBOX
+agree.addEventListener('change',() => {
+  proceed.disabled = !agree.checked;
+});
+
+// CANCEL
+cancel.addEventListener('click',closePopup);
+
+// TERMS LINK
+termsLink.addEventListener('click',() => {
+  closePopup();
+});
+
+// OUTSIDE CLICK
+popup.addEventListener('click',(event) => {
+  if(event.target === popup){
+    closePopup();
+  }
+});
+
+// ESCAPE KEY
+document.addEventListener('keydown',(event) => {
+  if(event.key === 'Escape'){
+    closeMenu();
+    closePopup();
+  }
+});
+
+// CONTINUE DOWNLOAD
+proceed.addEventListener('click',() => {
+
+  if(!agree.checked || !pendingDownload){
+    return;
+  }
+
+  closePopup();
+
+  const downloadLink = document.createElement('a');
+
+  downloadLink.href = 'Live-Dating.apk';
+  downloadLink.download = 'Live-Dating.apk';
+
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  downloadLink.remove();
+
+});
+
 })();
 </script>
+
 </body>
 </html>
